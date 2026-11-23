@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ====================================================================
+     EDIT HERE. Everything you are likely to change lives in this block.
+     Rules:
+       - Keep the quotes around every value and the comma at the end of each line.
+       - Leave a url as "" to hide that link. Fill it in to show it.
+       - Reorder the lines in "listen" or "follow" to reorder the page.
+       - Add a new service by copying a line and changing the name and url.
+     ==================================================================== -->
+<script>
+const SITE = {
+  band:     "twelvefifteen",
+  wordmark: "wordmark.png",             // logo image; "" shows the band name as plain text
+  photo:    "birds.jpg",                // the big image; swap the file or the name for the next release
+
+  release: {
+    title:  "Keep Breathing",           // each word goes on its own line
+    note:   "Streaming January 22, 2027",
+    url:    "https://distrokid.com/hyperfollow/twelvefifteen/keep-breathing",   // pre-save or streaming link; "" hides the button
+    button: "Pre-save on Spotify"       // button text; change to "Listen now" on release day
+  },
+
+  // Fill these in on release day and they appear under the title.
+  listen: [
+    { name: "Spotify",       url: "" },
+    { name: "Apple Music",   url: "" },
+    { name: "YouTube",       url: "" },
+    { name: "Bandcamp",      url: "" },
+    { name: "Amazon Music",  url: "" },
+    { name: "Tidal",         url: "" },
+    { name: "Deezer",        url: "" },
+    { name: "SoundCloud",    url: "" }
+  ],
+
+  follow: [
+    { name: "Instagram", url: "https://www.instagram.com/twelvefifteenmusic/" },
+    { name: "TikTok",    url: "https://www.tiktok.com/@twelvefifteenmusic" },
+    { name: "Facebook",  url: "" },
+    { name: "YouTube",   url: "" }
+  ],
+
+  email: ""                             // e.g. "hello@twelvefifteenmusic.com", or "" to hide
+};
+</script>
+<!-- ======================= END OF EDIT BLOCK =======================
+     The text below is what shows when the link is shared in a message
+     or on social media. Update it by hand when the release changes.  -->
+
+<title>twelvefifteen</title>
+<meta name="description" content="Keep Breathing, the new single from twelvefifteen. Streaming January 22, 2027.">
+<meta property="og:title" content="twelvefifteen: Keep Breathing">
+<meta property="og:description" content="The new single. Streaming January 22, 2027.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://twelvefifteenmusic.com/">
+<meta property="og:image" content="https://twelvefifteenmusic.com/cover.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#020300">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23020300'/%3E%3Cpath d='M16 16V6M16 16h9' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #020300;          /* the black of the cover photo */
+    --ink: #FFFFFF;
+    --muted: #9C9C96;
+    --line: rgba(255, 255, 255, 0.38);
+    --accent: #E0A43C;      /* the egrets' beaks */
+    --pad: clamp(1.5rem, 6vw, 5.5rem);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Jost", "Century Gothic", "Futura", system-ui, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+  [hidden] { display: none !important; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+
+  /* The page is laid out like the cover: word mark top left,
+     title bottom left, birds on the right. */
+  .stage {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    max-width: 96rem;
+    margin: 0 auto;
+    padding: var(--pad);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    overflow: hidden;
+  }
+  .stage > header, .stage > .copy { position: relative; z-index: 1; }
+
+  .wordmark { margin: 0; font-weight: 300; font-size: clamp(2rem, 7vw, 4.5rem); line-height: 1; letter-spacing: -0.04em; }
+  .wordmark img { display: block; width: clamp(11rem, 58vw, 30rem); height: auto; }
+
+  .photo {
+    display: block;
+    align-self: flex-end;
+    height: min(46svh, 94vw);
+    aspect-ratio: 5 / 6;
+    margin-right: calc(var(--pad) * -1);
+    object-fit: cover;
+    object-position: right 24%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 5%, #000 72%, transparent 100%), linear-gradient(to right, transparent 0, #000 12%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 5%, #000 72%, transparent 100%), linear-gradient(to right, transparent 0, #000 12%);
+    -webkit-mask-composite: source-in;
+            mask-composite: intersect;
+    animation: arrive 1.6s ease-out both;
+  }
+  @keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .photo { animation: none; } }
+
+  .release-title {
+    margin: 0;
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-weight: 500;
+    font-size: clamp(3.5rem, 18vw, 6.5rem);
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+  .release-title span { display: block; }
+  .release-note { margin: 0.9rem 0 0; font-size: clamp(1.125rem, 2.2vw, 1.5rem); }
+
+  .btn {
+    display: inline-block;
+    margin-top: 1.1rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s;
+  }
+  .btn:hover { background: var(--accent); }
+
+  .pills { list-style: none; margin: 1.1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .pills a {
+    display: block;
+    padding: 0.5rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .pills a:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+  .follow { list-style: none; margin: 1.6rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; }
+  .follow a { color: inherit; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+  .follow a:hover { color: var(--accent); }
+
+  .copyright { margin: 1.6rem 0 0; font-size: 0.875rem; color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) { .btn, .pills a { transition: none; } }
+
+  /* Wide screens: the photo runs the full height of the right edge */
+  @media (min-width: 700px) and (min-aspect-ratio: 1/1) {
+    .wordmark img { width: clamp(14rem, 36vw, 30rem); }
+    .photo {
+      position: absolute;
+      top: 0; right: 0; bottom: 0;
+      height: 100%;
+      width: auto;
+      aspect-ratio: auto;
+      margin: 0;
+      object-fit: contain;
+      object-position: right bottom;
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 10%, #000 93%, transparent 100%);
+              mask-image: linear-gradient(to right, transparent 0, #000 10%, #000 93%, transparent 100%);
+      -webkit-mask-composite: source-over;
+              mask-composite: add;
+    }
+    .release-title { font-size: clamp(3.5rem, min(11.6vw, 20vh), 10.5rem); }
+    .copy { max-width: 62%; }
+  }
+</style>
+</head>
+
+<body>
+  <main class="stage">
+    <header>
+      <h1 class="wordmark" id="band">twelvefifteen</h1>
+    </header>
+
+    <img class="photo" id="photo" alt="Two white egrets perched on a tree stump against a black background" hidden>
+
+    <div class="copy">
+      <section id="release" hidden>
+        <h2 class="release-title" id="release-title"></h2>
+        <p class="release-note" id="release-note" hidden></p>
+        <a class="btn" id="release-link" target="_blank" rel="noopener" hidden></a>
+      </section>
+
+      <ul class="pills" id="listen-list" aria-label="Listen" hidden></ul>
+      <ul class="follow" id="follow-list" aria-label="Follow" hidden></ul>
+
+      <p class="copyright" id="copyright"></p>
+    </div>
+  </main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var has = function (v) { return typeof v === "string" && v.trim() !== ""; };
+  var show = function (el) { el.hidden = false; };
+  var live = function (list) { return (list || []).filter(function (l) { return l && has(l.name) && has(l.url); }); };
+  var link = function (l, external) {
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = l.url; a.textContent = l.name;
+    if (external) { a.target = "_blank"; a.rel = "noopener"; }
+    li.appendChild(a);
+    return li;
+  };
+
+  // Band name: plain text first, swapped for the logo image once it loads
+  var band = has(SITE.band) ? SITE.band : "twelvefifteen";
+  $("band").textContent = band;
+  document.title = band;
+  if (has(SITE.wordmark)) {
+    var logo = new Image();
+    logo.alt = band;
+    logo.onload = function () { $("band").textContent = ""; $("band").appendChild(logo); };
+    logo.src = SITE.wordmark;
+  }
+
+  // Photo: stays hidden if the file is missing
+  if (has(SITE.photo)) {
+    $("photo").onload = function () { show($("photo")); };
+    $("photo").src = SITE.photo;
+  }
+
+  // Release: title is stacked one word per line
+  var r = SITE.release || {};
+  if (has(r.title)) {
+    var title = $("release-title");
+    title.setAttribute("aria-label", r.title);
+    r.title.trim().split(/\s+/).forEach(function (word) {
+      var s = document.createElement("span");
+      s.setAttribute("aria-hidden", "true");
+      s.textContent = word;
+      title.appendChild(s);
+    });
+    if (has(r.note)) { $("release-note").textContent = r.note; show($("release-note")); }
+    if (has(r.url)) {
+      $("release-link").href = r.url;
+      $("release-link").textContent = has(r.button) ? r.button : "Listen now";
+      show($("release-link"));
+    }
+    show($("release"));
+  }
+
+  // Streaming links
+  var listen = live(SITE.listen);
+  listen.forEach(function (l) { $("listen-list").appendChild(link(l, true)); });
+  if (listen.length) show($("listen-list"));
+
+  // Social links and contact email
+  var follow = live(SITE.follow);
+  follow.forEach(function (l) { $("follow-list").appendChild(link(l, true)); });
+  if (has(SITE.email)) $("follow-list").appendChild(link({ name: SITE.email, url: "mailto:" + SITE.email }, false));
+  if (follow.length || has(SITE.email)) show($("follow-list"));
+
+  $("copyright").textContent = "\u00A9 " + new Date().getFullYear() + " " + band;
+})();
+</script>
+</body>
+</html>
